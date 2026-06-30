@@ -10,7 +10,8 @@ import (
 
 // New creates an MCP server with basic configuration and registers tools.
 // If dumpIndex is provided, the search_code tool will be registered.
-func New(version string, onecClient *onec.Client, dumpIndex *dump.Index) *mcp.Server {
+// If enableExec is true, the execute_code tool (arbitrary BSL execution) is registered.
+func New(version string, onecClient *onec.Client, dumpIndex *dump.Index, enableExec bool) *mcp.Server {
 	s := mcp.NewServer(
 		&mcp.Implementation{
 			Name:    "mcp-1c",
@@ -36,6 +37,9 @@ func New(version string, onecClient *onec.Client, dumpIndex *dump.Index) *mcp.Se
 	s.AddTool(tools.ValidateQueryTool(), tools.NewValidateQueryHandler(onecClient))
 	s.AddTool(tools.EventLogTool(), tools.NewEventLogHandler(onecClient))
 	s.AddTool(tools.ConfigurationInfoTool(), tools.NewConfigurationInfoHandler(onecClient))
+	if enableExec {
+		s.AddTool(tools.ExecuteCodeTool(), tools.NewExecuteCodeHandler(onecClient))
+	}
 	tools.RegisterBSLHelp(s)
 	prompts.RegisterAll(s)
 	return s

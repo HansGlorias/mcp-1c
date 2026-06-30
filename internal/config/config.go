@@ -20,6 +20,11 @@ type Config struct {
 	// RequestTimeout — таймаут HTTP-запроса к 1С. Запас нужен для передачи
 	// крупных ответов /extensions (сотни мегабайт).
 	RequestTimeout time.Duration
+
+	// EnableExec включает тул execute_code (исполнение произвольного кода в базе).
+	// Выключен по умолчанию: это полный доступ к базе, включать только в доверенном
+	// (dev) контуре.
+	EnableExec bool
 }
 
 // DefaultMaxResponseSizeMiB — лимит размера ответа 1С по умолчанию (MiB).
@@ -60,6 +65,11 @@ func Load() *Config {
 		if n, err := strconv.Atoi(v); err == nil && n > 0 {
 			cfg.RequestTimeout = time.Duration(n) * time.Second
 		}
+	}
+	// MCP_1C_ENABLE_EXEC=1 включает тул execute_code. Флаг --enable-exec в main.go
+	// имеет приоритет над переменной окружения.
+	if os.Getenv("MCP_1C_ENABLE_EXEC") == "1" {
+		cfg.EnableExec = true
 	}
 
 	return cfg

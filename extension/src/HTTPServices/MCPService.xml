@@ -276,6 +276,35 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="b1f4e2a7-9c3d-4e51-8a06-2f7d5c9e1b34">
+				<Properties>
+					<Name>ВыполнитьКод</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполнить код</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Template>/execute</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="c2e5f3b8-0d4e-4f62-9b17-3a8e6daf2c45">
+						<Properties>
+							<Name>POST</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>POST</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ВыполнитьКодPOST</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>

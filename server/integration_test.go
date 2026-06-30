@@ -215,7 +215,7 @@ func setupIntegration(t *testing.T) (*mcp.ClientSession, func()) {
 		}
 	}
 
-	srv := New("test", client, dumpIndex)
+	srv := New("test", client, dumpIndex, false)
 
 	ctx := context.Background()
 	ct, st := mcp.NewInMemoryTransports()

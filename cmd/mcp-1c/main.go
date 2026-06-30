@@ -25,7 +25,7 @@ import (
 //	go build -ldflags "-X main.version=0.4.2-beta" ./cmd/mcp-1c
 var version = "dev"
 
-const expectedExtensionVersion = "0.4.1"
+const expectedExtensionVersion = "0.4.2"
 
 func main() {
 	log.SetOutput(os.Stderr)
@@ -54,6 +54,7 @@ func main() {
 	// (read in config.Load) keeps effect; a passed flag overrides it.
 	maxResponseSize := flag.Int("max-response-size", 0, "Maximum size of a 1C HTTP response, in mebibytes (MiB). A larger response is rejected with a clear error instead of a cryptic decode failure. Default: 128.")
 	requestTimeout := flag.Int("request-timeout", 0, "Timeout for an HTTP request to 1C, in seconds. Raise it if fetching a very large response (e.g. extensions of a big database) times out. Default: 300.")
+	enableExec := flag.Bool("enable-exec", false, "Enable the execute_code tool (arbitrary BSL execution in the database). OFF by default — this is full code execution; enable only against a trusted (dev) infobase. Also activated by env MCP_1C_ENABLE_EXEC=1.")
 	flag.Parse()
 
 	if *cacheDir == "" {
@@ -188,6 +189,9 @@ func main() {
 	if *requestTimeout > 0 {
 		cfg.RequestTimeout = time.Duration(*requestTimeout) * time.Second
 	}
+	if *enableExec {
+		cfg.EnableExec = true
+	}
 
 	client := onec.NewClient(cfg.BaseURL, cfg.User, cfg.Password,
 		onec.WithMaxResponseSize(cfg.MaxResponseSizeMiB),
@@ -208,7 +212,7 @@ func main() {
 		// Index builds in background. ModuleCount is available after Ready().
 	}
 
-	s := server.New(version, client, dumpIndex)
+	s := server.New(version, client, dumpIndex, cfg.EnableExec)
 
 	if err := s.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 		fmt.Fprintf(os.Stderr, "mcp-1c error: %v\n", err)

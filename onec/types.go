@@ -46,6 +46,18 @@ type QueryResult struct {
 	Truncated bool     `json:"truncated"`
 }
 
+// ExecuteRequest is the request body for the execute endpoint.
+type ExecuteRequest struct {
+	Code string `json:"code"`
+}
+
+// ExecuteResult is the response from the execute endpoint.
+type ExecuteResult struct {
+	Success bool     `json:"success"`
+	Output  []string `json:"output"`
+	Error   string   `json:"error,omitempty"`
+}
+
 // VersionInfo represents the extension version response.
 type VersionInfo struct {
 	Version string `json:"version"`
